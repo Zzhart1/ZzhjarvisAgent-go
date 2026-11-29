@@ -1,0 +1,3 @@
+{"event":{"confidence":0.98,"reason":"Simple request to say 'pong' with no file, code, or multi-step work involved","route":"chat","type":"intent_decision"},"seq":1,"timestamp":"2026-11-25T17:47:10.7463702+08:00","type":"custom_event"}
+{"event":{"content":"pong","type":"chat_response"},"seq":2,"timestamp":"2026-11-25T17:47:11.6093864+08:00","type":"custom_event"}
+{"event":{"latest_node":"end","mode":"light","status":"finished","type":"checkpoint_saved"},"seq":3,"timestamp":"2026-11-25T17:47:11.6140641+08:00","type":"custom_event"}

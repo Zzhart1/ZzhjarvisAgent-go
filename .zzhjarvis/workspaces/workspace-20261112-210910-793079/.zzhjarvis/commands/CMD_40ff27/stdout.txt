@@ -1,0 +1,12 @@
+DOCTYPE True
+html True
+head True
+body True
+title Hello
+Hello_in_title True
+body_repr '\n  <p>Hello, world!</p>\n'
+p_count 1
+script 0
+link 0
+list 0
+ext 0

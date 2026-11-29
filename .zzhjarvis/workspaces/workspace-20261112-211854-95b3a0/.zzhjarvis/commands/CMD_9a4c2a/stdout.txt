@@ -1,0 +1,12 @@
+
+
+    目录: D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-211854-95b3a0
+
+
+Mode                 LastWriteTime         Length Name                                                                                                            
+----                 -------------         ------ ----                                                                                                            
+d-----        2026/11/12     21:19                .zzhjarvis                                                                                                      
+-a----        2026/11/12     21:19           6599 amiya.html                                                                                                      
+-a----        2026/11/12     21:19           1379 TODO.md                                                                                                         
+
+

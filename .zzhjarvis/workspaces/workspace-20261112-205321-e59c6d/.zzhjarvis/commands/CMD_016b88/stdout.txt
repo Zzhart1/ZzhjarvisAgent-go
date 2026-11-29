@@ -1,0 +1,9 @@
+.zzhjarvis
+amiya.html
+check_amiya.py
+check_bytes.py
+footer_dump.txt
+make_amiya.py
+TODO.md
+verify_amiya.py
+verify_out.txt

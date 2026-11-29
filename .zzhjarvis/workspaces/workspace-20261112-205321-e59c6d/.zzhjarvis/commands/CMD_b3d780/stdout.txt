@@ -1,0 +1,17 @@
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-205321-e59c6d
+ 驱动器 D 中的卷是 Data
+ 卷的序列号是 0E8F-8DDE
+
+ D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-205321-e59c6d 的目录
+
+2026/11/12  20:54    <DIR>          .
+2026/11/12  20:53    <DIR>          ..
+2026/11/12  20:53    <DIR>          .zzhjarvis
+2026/11/12  20:53             6,516 amiya.html
+2026/11/12  20:54             3,153 check_amiya.py
+2026/11/12  20:54               325 check_bytes.py
+2026/11/12  20:54               975 footer_dump.txt
+2026/11/12  20:54             4,672 make_amiya.py
+2026/11/12  20:54               626 TODO.md
+               6 个文件         16,267 字节
+               3 个目录 434,138,488,832 可用字节

@@ -1,0 +1,41 @@
+file: D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-205321-e59c6d\amiya.html  size: 4432 bytes
+------------------------------------------------------------
+PASS  meta charset utf-8
+PASS  viewport meta
+PASS  title exact
+PASS  body background #ffffff
+PASS  body color #000000
+PASS  max-width 800px
+PASS  margin auto
+PASS  line-height 1.7
+PASS  sans-serif stack
+PASS  footer border #eee
+PASS  single <style> block
+PASS  no <img> tags
+PASS  no external stylesheet link
+PASS  no <script>
+PASS  no @import
+PASS  h1 阿米娅 (Amiya)
+PASS  subtitle line
+PASS  h2 基本设定
+PASS  h2 人物介绍
+PASS  dl or table present
+PASS  row: 种族 (Race)
+PASS  row: 职业 (Class)
+PASS  row: 所属组织 (Affiliation)
+PASS  row: CV
+PASS  2-3 intro paragraphs  [found 3]
+PASS  intro mentions 罗德岛
+PASS  intro mentions 感染者
+PASS  intro mentions 博士
+PASS  intro mentions 戒指
+PASS  <footer> present
+PASS  footer h2 参考来源 / Sources
+PASS  footer link https://prts.wiki/w/阿米娅
+PASS  footer link https://arknights.fandom.com/wiki/Amiya
+PASS  footer link https://ak.hypergryph.com/
+PASS  footer link https://zh.moegirl.org.cn/阿米娅
+PASS  >=4 external links in footer  [found 4]
+PASS  note paragraph
+------------------------------------------------------------
+37/37 checks passed

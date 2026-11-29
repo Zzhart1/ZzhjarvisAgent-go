@@ -1,0 +1,10 @@
+C:\Users\zhangzihao\AppData\Local\Doubao\User Data\sandbox_runtime\bases\772984f6fd3a8ae0ae7d2422cd7c2bfa\node
++-- corepack@0.34.6
+`-- npm@10.9.8
+
+
+FullName                                                    
+--------                                                    
+C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+
+

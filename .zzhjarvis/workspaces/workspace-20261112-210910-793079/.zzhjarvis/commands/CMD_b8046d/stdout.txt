@@ -1,0 +1,9 @@
+DOCTYPE: True
+html tag: True
+head: True
+body: True
+title has Hello: True
+p count: 1
+script count: 0
+link count: 0
+list count: 0

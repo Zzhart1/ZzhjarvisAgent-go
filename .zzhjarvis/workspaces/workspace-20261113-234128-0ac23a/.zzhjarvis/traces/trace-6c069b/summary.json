@@ -1,0 +1,15 @@
+{
+  "event_count": 3,
+  "failed_tool_calls": 0,
+  "final_answer": "Hello! How can I help you today?",
+  "finished_at": "2026-11-13T23:41:30+08:00",
+  "node_visits": {
+    "chat_response": 1,
+    "checkpoint_saved": 1,
+    "intent_decision": 1
+  },
+  "started_at": "2026-11-13T23:41:28+08:00",
+  "status": "finished",
+  "tool_calls": 0,
+  "trace_id": "trace-6c069b"
+}

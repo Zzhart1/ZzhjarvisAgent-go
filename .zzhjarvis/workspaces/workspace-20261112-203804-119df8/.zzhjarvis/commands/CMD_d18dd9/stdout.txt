@@ -1,0 +1,21 @@
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-203804-119df8
+ Volume in drive D is Data
+ Volume Serial Number is 0E8F-8DDE
+
+ Directory of D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-203804-119df8
+
+
+ Directory of D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-203804-119df8
+
+2026/11/12  20:39    <DIR>          .
+2026/11/12  20:38    <DIR>          ..
+2026/11/12  20:39    <DIR>          .zzhjarvis
+2026/11/12  20:39               126 check_exists.py
+2026/11/12  20:38               205 index.html
+2026/11/12  20:38                 0 out.txt
+2026/11/12  20:38                 0 probe.txt
+2026/11/12  20:38                 0 pyout.txt
+2026/11/12  20:38               796 TODO.md
+               6 File(s)          1,127 bytes
+               3 Dir(s)  434,138,664,960 bytes free
+\"---\" 

@@ -1,0 +1,15 @@
+FINDSTR: 忽略 /c
+FINDSTR: 无法打开 amiya.html;
+FINDSTR: 无法打开 echo
+FINDSTR: 无法打开 "---";
+FINDSTR: 无法打开 findstr
+FINDSTR: 无法打开 /n
+FINDSTR: 无法打开 -o
+FINDSTR: 无法打开 "https://[^\"]*"
+FINDSTR: 无法打开 amiya.html;
+FINDSTR: 无法打开 echo
+FINDSTR: 无法打开 "---";
+FINDSTR: 无法打开 findstr
+FINDSTR: 无法打开 /n
+FINDSTR: 无法打开 -n
+FINDSTR: 无法打开 "黑泽朋世"

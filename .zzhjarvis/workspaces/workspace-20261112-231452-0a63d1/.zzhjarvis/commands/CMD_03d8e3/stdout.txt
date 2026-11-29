@@ -1,0 +1,16 @@
+
+
+    目录: D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\scratch
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        2026/11/12     23:16          13268 extracted.js                                                         
+-a----        2026/11/12     23:17          19548 mutated_page.html                                                    
+-a----        2026/11/12     23:17           2499 mutate_check.js                                                      
+-a----        2026/11/12     23:17           3898 out_no_try_catch.txt                                                 
+-a----        2026/11/12     23:17          23563 runtime_test.js                                                      
+-a----        2026/11/12     23:17          23589 runtime_test_mutated.js                                              
+-a----        2026/11/12     23:15           2598 verify.py                                                            
+
+

@@ -1,0 +1,15 @@
+{
+  "event_count": 3,
+  "failed_tool_calls": 0,
+  "final_answer": "pong",
+  "finished_at": "2026-11-25T17:47:11+08:00",
+  "node_visits": {
+    "chat_response": 1,
+    "checkpoint_saved": 1,
+    "intent_decision": 1
+  },
+  "started_at": "2026-11-25T17:47:09+08:00",
+  "status": "finished",
+  "tool_calls": 0,
+  "trace_id": "trace-5ed4f8"
+}

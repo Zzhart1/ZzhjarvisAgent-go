@@ -1,0 +1,6 @@
+len 23561
+has vm: true
+has createContext: true
+has runInContext: true
+has process.exit: true
+has getContext throw: true

@@ -1,0 +1,22 @@
+{
+  "event_count": 273,
+  "failed_tool_calls": -2,
+  "final_answer": "",
+  "finished_at": "2026-11-12T20:56:24+08:00",
+  "node_visits": {
+    "checkpoint_saved": 1,
+    "context_summary": 2,
+    "handoff": 10,
+    "intent_decision": 1,
+    "memory_snapshot": 2,
+    "plan_snapshot": 1,
+    "todo_update": 1,
+    "tool_call": 126,
+    "tool_result": 124,
+    "verifier_verdict": 1
+  },
+  "started_at": "2026-11-12T20:53:21+08:00",
+  "status": "error",
+  "tool_calls": 126,
+  "trace_id": "trace-b9ef29"
+}

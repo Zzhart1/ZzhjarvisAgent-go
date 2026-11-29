@@ -1,0 +1,14 @@
+--- FILE CONTENTS ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebUI Probe</title>
+</head>
+<body>
+<p>Hello, world!</p>
+</body>
+</html>
+
+--- EXISTS ---
+True

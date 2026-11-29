@@ -1,0 +1,6 @@
+TITLE: <title>阿米娅</title>
+HAS_LUODAO: True
+LI_COUNT: 4
+DT_COUNT: 3
+STYLE_BLOCKS: 1
+HEX: ['#111', '#3a3a3a', '#6b6b6b', '#8b1a1a', '#b4b4b4', '#d8d8d8', '#f6f6f6', '#fff']

@@ -1,0 +1,20 @@
+TITLE ['阿米娅']
+LUODAO True
+STYLE 1
+LINK 0
+SCRIPT 0
+SRC 0
+URL 0
+IMPORT 0
+HTTP 0
+LI 4
+DT 3
+LANG True
+CHARSET True
+VIEWPORT True
+MAXW True
+INTRO 阿米娅是罗德岛的公开领袖，身为卡特斯族术师，她温柔善良却背负沉重使命，在切尔诺伯格事件后带领罗德岛前行，始终坚守拯救感染者的信念。
+INTRO_LEN 65
+DT_LABELS ['种族', '职业', '所属组织']
+HEX ['#111', '#3a3a3a', '#6b6b6b', '#8b1a1a', '#b4b4b4', '#d8d8d8', '#f6f6f6', '#fff']
+BLUE_SCAN_DONE

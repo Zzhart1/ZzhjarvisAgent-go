@@ -1,0 +1,1 @@
+FINDSTR: /c ignored

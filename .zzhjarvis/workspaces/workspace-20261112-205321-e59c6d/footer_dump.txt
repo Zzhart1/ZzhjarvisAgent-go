@@ -1,0 +1,25 @@
+<footer>
+    <h2>参考来源 / Sources</h2>
+    <ul>
+      <li>
+        <a href="https://prts.wiki/w/阿米娅" target="_blank" rel="noopener">PRTS 明日方舟中文 Wiki — 阿米娅</a>
+      </li>
+      <li>
+        <a href="https://arknights.fandom.com/wiki/Amiya" target="_blank" rel="noopener">Arknights Terra Wiki (Fandom) — Amiya</a>
+      </li>
+      <li>
+        <a href="https://ak.hypergryph.com/" target="_blank" rel="noopener">明日方舟 官方网站 (Arknights Official Site)</a>
+      </li>
+      <li>
+        <a href="https://zh.moegirl.org.cn/阿米娅" target="_blank" rel="noopener">萌娘百科 — 阿米娅</a>
+      </li>
+    </ul>
+    <p class="note">
+      说明：本页面编写时环境中无法使用 web_search 进行在线检索，因此以上链接仅作为参考页面（reference pages）列出，
+      便于读者自行核对角色设定与译名等信息。
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>

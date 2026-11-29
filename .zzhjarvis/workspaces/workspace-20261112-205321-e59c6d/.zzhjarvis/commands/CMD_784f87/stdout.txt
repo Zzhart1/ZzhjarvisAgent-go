@@ -1,0 +1,8 @@
+old_present: False
+new_present: True
+cv_row: <td>日语 — 黑泽朋世 (Tomoyo Kurosawa)；中文 — 陶典</td>
+https_link_count: 4
+   https://prts.wiki/w/阿米娅
+   https://arknights.fandom.com/wiki/Amiya
+   https://ak.hypergryph.com/
+   https://zh.moegirl.org.cn/阿米娅

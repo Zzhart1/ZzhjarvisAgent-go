@@ -1,0 +1,4 @@
+valid utf-8: True
+bytes: 6516
+BOM present: False
+footer dumped

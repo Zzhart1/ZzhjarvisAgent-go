@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zzhjarvis 控制台</title>
+<style>
+  :root {
+    --ink:#16181d; --muted:#5b616e; --line:#dfe3e8; --soft:#f7f8fa;
+    --green:#2f6f4e; --red:#b42318; --amber:#8a6d1f; --paper:#fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; font-size:14px; }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px;
+    padding:14px 18px; border-bottom:2px solid var(--ink); }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--muted); font-size:12px; }
+  .badges { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px; }
+  .badge { font-size:12px; border:1px solid var(--line); border-radius:999px;
+    padding:3px 9px; background:var(--soft); color:var(--muted); }
+  .badge.ok { border-color:#bfd6c9; color:var(--green); background:#fbfdfb; }
+  .badge.bad { border-color:#e9c7c3; color:var(--red); background:#fdf3f2; }
+  .banner { display:none; margin:10px 18px 0; padding:9px 12px;
+    border-left:4px solid var(--red); background:#fdf3f2; color:#3d2422;
+    font-size:13px; line-height:1.7; border-radius:4px; }
+  main { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:14px; padding:14px 18px 20px; }
+  @media (max-width:980px) { main { grid-template-columns:1fr; } }
+  .panel { border:1px solid var(--line); border-radius:8px; display:flex;
+    flex-direction:column; min-width:0; background:var(--paper); }
+  .panel > .head { display:flex; align-items:center; gap:8px; padding:9px 12px;
+    border-bottom:1px solid var(--line); font-weight:600; }
+  .panel > .head .spacer { margin-left:auto; }
+  .panel > .body { padding:12px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  textarea { width:100%; min-height:82px; resize:vertical; padding:10px 11px;
+    border:1px solid var(--line); border-radius:6px; font-family:inherit;
+    font-size:14px; line-height:1.65; color:var(--ink); background:var(--paper); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .row label { font-size:13px; color:var(--muted); }
+  select, input[type=number] { padding:6px 8px; border:1px solid var(--line);
+    border-radius:6px; background:var(--paper); color:var(--ink); font-size:13px; }
+  select.ws { max-width:250px; }
+  button { padding:8px 16px; border-radius:6px; border:1px solid var(--ink);
+    background:var(--ink); color:#fff; font-size:14px; cursor:pointer; }
+  button.ghost { background:var(--paper); color:var(--ink); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .statusline { display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:10px; }
+  .pill { font-size:12px; padding:2px 9px; border-radius:999px;
+    border:1px solid var(--line); background:var(--soft); }
+  .pill.running { color:var(--amber); border-color:#e0d3ae; background:#fdfaf2; }
+  .pill.pass { color:var(--green); border-color:#bfd6c9; background:#fbfdfb; }
+  .pill.fail { color:var(--red); border-color:#e9c7c3; background:#fdf3f2; }
+  #log { height:46vh; min-height:260px; overflow:auto; border-top:1px dashed var(--line);
+    padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:13px;
+    line-height:1.62; white-space:pre-wrap; word-break:break-word; background:#fcfcfd; }
+  .ln { display:block; padding:1px 0; }
+  .t { color:#8a8f98; margin-right:7px; }
+  .k-tool_call { color:#5b616e; }
+  .k-tool_result { color:#3f444d; }
+  .k-handoff { color:var(--amber); }
+  .k-graph_event, .k-verify { color:var(--ink); font-weight:600; }
+  .k-error, .k-bash_blocked, .k-approval_denied { color:var(--red); }
+  .k-checkpoint, .k-memory_snapshot, .k-session_started { color:#8a8f98; }
+  .ok-text { color:var(--green); font-weight:600; }
+  .bad-text { color:var(--red); font-weight:600; }
+  .crumbs { font-size:12px; color:var(--muted); word-break:break-all; }
+  .crumbs a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); cursor:pointer; }
+  #files { list-style:none; margin:0; padding:0; max-height:230px; overflow:auto;
+    border:1px solid var(--line); border-radius:6px; }
+  #files li { display:flex; gap:8px; padding:6px 10px; border-bottom:1px solid #f0f2f5;
+    cursor:pointer; font-size:13px; align-items:center; }
+  #files li:hover { background:var(--soft); }
+  #files li .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #files li .sz { margin-left:auto; color:#8a8f98; font-size:12px; }
+  #preview { margin:0; padding:10px 11px; border:1px solid var(--line); border-radius:6px;
+    background:#fcfcfd; font-family:ui-monospace,Consolas,monospace; font-size:12.5px;
+    line-height:1.6; max-height:34vh; overflow:auto; white-space:pre-wrap;
+    word-break:break-word; color:var(--ink); }
+  .hint { font-size:12px; color:#8a8f98; }
+
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(430px,92vw);
+    background:#fff; border-left:1px solid var(--line); box-shadow:-10px 0 28px rgba(0,0,0,.10);
+    transform:translateX(102%); transition:transform .18s ease; z-index:20;
+    display:flex; flex-direction:column; }
+  .drawer.open { transform:translateX(0); }
+  .drawer-head { display:flex; align-items:center; gap:8px; padding:12px 14px;
+    border-bottom:2px solid var(--ink); font-weight:600; }
+  .drawer-head .spacer { margin-left:auto; }
+  #jobs { overflow:auto; padding:10px; display:flex; flex-direction:column; gap:7px; }
+  .job { border:1px solid var(--line); border-radius:7px; padding:8px 10px;
+    cursor:pointer; background:#fff; }
+  .job:hover { background:var(--soft); }
+  .job.active { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset; }
+  .job .jt { font-size:12px; color:#8a8f98; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .job .jx { font-size:13px; line-height:1.6; margin:5px 0 0; color:var(--ink); word-break:break-word; }
+  .job .ju { margin-left:auto; font-size:12px; }
+  #viewTabs button.on { background:var(--ink); color:#fff; }
+  #frame { width:100%; height:38vh; border:1px solid var(--line); border-radius:6px; background:#fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Zzhjarvis 控制台</h1>
+  <span class="sub">提交任务 → 看全程事件 → 直接翻产物</span>
+  <div class="badges" id="badges"></div>
+  <button class="ghost" id="openDrawer" style="padding:5px 12px;font-size:13px">历史任务</button>
+</header>
+
+<div class="banner" id="banner"></div>
+
+<main>
+  <section class="panel">
+    <div class="head">任务</div>
+    <div class="body">
+      <textarea id="task" placeholder="例：在工作区建 index.html，标题含 Hello，正文一行问候"></textarea>
+      <div class="row">
+        <label>尝试轮数</label>
+        <input id="attempts" type="number" min="1" max="5" value="1" style="width:64px">
+        <label>审批</label>
+        <select id="approval">
+          <option value="auto">auto 直接放行</option>
+          <option value="inline">inline 问一次</option>
+          <option value="deny">deny 一律拒</option>
+        </select>
+        <label>工作区</label>
+        <select id="ws" class="ws"><option value="">新建工作区</option></select>
+      </div>
+      <div class="row">
+        <button id="run">运行任务</button>
+        <button id="stop" class="ghost" disabled>停止</button>
+        <span class="hint">事件流走 SSE，与终端输出同源</span>
+      </div>
+      <div class="statusline">
+        <span class="pill" id="status">待运行</span>
+        <span id="wsline">工作区：—</span>
+        <span id="attemptline">尝试：—</span>
+        <span id="clock">耗时：—</span>
+      </div>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <section class="panel">
+    <div class="head">产物
+      <span class="spacer"></span>
+      <button class="ghost" id="refresh" style="padding:5px 11px;font-size:13px">刷新</button>
+    </div>
+    <div class="body">
+      <div class="crumbs" id="crumbs">选择工作区后查看文件</div>
+      <ul id="files"></ul>
+      <div class="row" id="viewTabs" style="display:none">
+        <button class="ghost on" id="tabText" style="padding:4px 10px;font-size:12px">文本</button>
+        <button class="ghost" id="tabHtml" style="padding:4px 10px;font-size:12px">渲染</button>
+        <span class="hint" id="pathLabel"></span>
+      </div>
+      <pre id="preview">点击左侧文件预览内容</pre>
+      <iframe id="frame" sandbox="allow-scripts" style="display:none"></iframe>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <span>历史任务</span>
+    <span class="hint">本次会话内</span>
+    <span class="spacer"></span>
+    <button class="ghost" id="drawerClose" style="padding:4px 11px;font-size:13px">关闭</button>
+  </div>
+  <div id="jobs"></div>
+</aside>
+
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var state = { id: null, ws: '', timer: null, es: null, cwd: '', selected: '' };
+
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function setBadges(cfg) {
+    var b = el('badges');
+    b.innerHTML = '';
+    function add(text, ok) {
+      var s = document.createElement('span');
+      s.className = 'badge ' + (ok ? 'ok' : 'bad');
+      s.textContent = text;
+      b.appendChild(s);
+    }
+    add('API_KEY ' + (cfg.apiKeySet ? '已配置' : '为空'), cfg.apiKeySet);
+    add('TAVILY ' + (cfg.tavilySet ? '已配置' : '为空'), cfg.tavilySet);
+    if (cfg.model) { var m = document.createElement('span'); m.className = 'badge'; m.textContent = cfg.model; b.appendChild(m); }
+    if (!cfg.apiKeySet) {
+      var banner = el('banner');
+      banner.style.display = 'block';
+      banner.innerHTML = '当前 <b>API_KEY</b> 为空，点运行会直接返回配置错误。在项目根目录的 <code>.env</code> 里填上后重启控制台即可。';
+    }
+  }
+
+  function loadConfig() {
+    fetch('/api/config').then(function (r) { return r.json(); }).then(setBadges).catch(function () {});
+  }
+
+  function loadWorkspaces(selectName) {
+    fetch('/api/workspaces').then(function (r) { return r.json(); }).then(function (d) {
+      var sel = el('ws');
+      var keep = sel.value;
+      sel.innerHTML = '<option value="">新建工作区</option>';
+      (d.workspaces || []).forEach(function (w) {
+        var o = document.createElement('option');
+        o.value = w.name;
+        o.textContent = w.name.slice(11) + ' · ' + w.files + ' 文件';
+        sel.appendChild(o);
+      });
+      if (selectName) { sel.value = selectName; }
+      else if (keep) { sel.value = keep; }
+    }).catch(function () {});
+  }
+
+  function logLine(ev) {
+    var box = el('log');
+    var line = document.createElement('span');
+    line.className = 'ln';
+    var t = document.createElement('span');
+    t.className = 't';
+    t.textContent = ev.time || '';
+    var body = document.createElement('span');
+    var cls = 'k-' + (ev.name || 'x');
+    body.className = cls;
+    var txt = ev.text || '';
+    if (/PASSED/.test(txt)) body.className = cls + ' ok-text';
+    if (/FAILED|error|failed/i.test(txt) && /k-tool_result/.test(cls) === false) body.className = cls;
+    body.textContent = txt;
+    line.appendChild(t);
+    line.appendChild(body);
+    box.appendChild(line);
+    var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+    if (nearBottom) box.scrollTop = box.scrollHeight;
+  }
+
+  function clearLog() { el('log').innerHTML = ''; }
+
+  function startClock() {
+    stopClock();
+    var started = Date.now();
+    state.timer = setInterval(function () {
+      var s = Math.floor((Date.now() - started) / 1000);
+      el('clock').textContent = '耗时：' + Math.floor(s / 60) + 'm' + (s % 60) + 's';
+    }, 1000);
+  }
+  function stopClock() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
+
+  function setStatus(text, cls) {
+    var p = el('status');
+    p.textContent = text;
+    p.className = 'pill ' + (cls || '');
+  }
+
+  function finished() {
+    el('run').disabled = false;
+    el('stop').disabled = true;
+    stopClock();
+    if (state.es) { state.es.close(); state.es = null; }
+    loadWorkspaces();
+    loadJobs();
+    if (state.ws) { state.cwd = ''; loadFiles(''); }
+  }
+
+  function runTask() {
+    var task = el('task').value.trim();
+    if (!task) { alert('先写一个任务'); return; }
+    clearLog();
+    setStatus('运行中', 'running');
+    el('run').disabled = true;
+    el('stop').disabled = false;
+    el('attemptline').textContent = '尝试：0/' + el('attempts').value;
+    startClock();
+
+    fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        task: task,
+        workspace: el('ws').value,
+        maxAttempts: parseInt(el('attempts').value, 10) || 1,
+        approvalMode: el('approval').value
+      })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          logLine({ time: '', name: 'error', text: res.j.error || '启动失败' });
+          setStatus('失败', 'fail');
+          finished();
+          el('run').disabled = false;
+          return;
+        }
+        state.id = res.j.id;
+        subscribe(state.id);
+      }).catch(function (e) {
+        logLine({ time: '', name: 'error', text: '请求失败: ' + e });
+        setStatus('失败', 'fail');
+        finished();
+      });
+  }
+
+  function subscribe(id) {
+    if (state.es) { state.es.close(); }
+    var es = new EventSource('/api/events?id=' + encodeURIComponent(id));
+    state.es = es;
+    es.onmessage = function (m) {
+      var ev = JSON.parse(m.data);
+      handle(ev);
+    };
+    es.onerror = function () {
+      fetch('/api/status?id=' + encodeURIComponent(id)).then(function (r) { return r.json(); })
+        .then(function (s) { if (s.status && s.status !== 'running') { finishFromStatus(s); } })
+        .catch(function () {});
+    };
+  }
+
+  function handle(ev) {
+    if (ev.name === 'workspace') {
+      var m = /Workspace: (.*)$/.exec(ev.text || '');
+      if (m) {
+        state.ws = m[1];
+        el('wsline').textContent = '工作区：' + state.ws.split('\\').pop();
+        state.cwd = '';
+        loadFiles('');
+      }
+      return;
+    }
+    logLine(ev);
+    if (ev.name === 'final') {
+      fetch('/api/status?id=' + encodeURIComponent(state.id)).then(function (r) { return r.json(); })
+        .then(finishFromStatus).catch(function () { finished(); });
+    }
+  }
+
+  function finishFromStatus(s) {
+    if (s.status === 'finished' || s.status === 'failed' || s.status === 'interrupted') {
+      setStatus(s.passed ? 'PASSED' : (s.status === 'failed' ? '失败' : '未通过'), s.passed ? 'pass' : 'fail');
+      el('attemptline').textContent = '尝试：' + s.attempts + '/' + s.maxAttempts;
+      if (s.workspace) {
+        state.ws = s.workspace;
+        el('wsline').textContent = '工作区：' + s.workspace.split('\\').pop();
+      }
+      finished();
+    }
+  }
+
+  function stopTask() {
+    if (!state.id) { return; }
+    fetch('/api/stop?id=' + encodeURIComponent(state.id), { method: 'POST' }).catch(function () {});
+    setStatus('已请求停止', 'running');
+  }
+
+  function wsName() {
+    if (!state.ws) { return ''; }
+    return state.ws.split('\\').pop();
+  }
+
+  function loadFiles(path) {
+    var ws = wsName();
+    if (!ws) { el('files').innerHTML = ''; el('crumbs').textContent = '还没有工作区（先跑一个任务）'; return; }
+    state.cwd = path || '';
+    fetch('/api/files?ws=' + encodeURIComponent(ws) + '&path=' + encodeURIComponent(state.cwd))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        renderCrumbs(ws, d.path || '');
+        var ul = el('files');
+        ul.innerHTML = '';
+        if (d.entries) {
+          d.entries.forEach(function (it) {
+            var li = document.createElement('li');
+            var nm = document.createElement('span');
+            nm.className = 'nm';
+            nm.textContent = (it.dir ? '[ ] ' : '') + it.name;
+            var sz = document.createElement('span');
+            sz.className = 'sz';
+            sz.textContent = it.dir ? 'dir' : fmtSize(it.size);
+            li.appendChild(nm); li.appendChild(sz);
+            li.onclick = function () {
+              if (it.dir) { loadFiles((state.cwd ? state.cwd + '/' : '') + it.name); }
+              else { preview((state.cwd ? state.cwd + '/' : '') + it.name); }
+            };
+            ul.appendChild(li);
+          });
+        }
+        el('preview').textContent = '点击上方文件预览内容';
+      }).catch(function () {});
+  }
+
+  function renderCrumbs(ws, path) {
+    var box = el('crumbs');
+    box.innerHTML = '';
+    var root = document.createElement('a');
+    root.textContent = ws;
+    root.onclick = function () { loadFiles(''); };
+    box.appendChild(root);
+    if (!path) { return; }
+    path.split('/').forEach(function (seg, i, arr) {
+      var sep = document.createElement('span');
+      sep.textContent = ' / ';
+      box.appendChild(sep);
+      var a = document.createElement('a');
+      a.textContent = seg;
+      a.onclick = function () { loadFiles(arr.slice(0, i + 1).join('/')); };
+      box.appendChild(a);
+    });
+  }
+
+  function preview(path) {
+    state.selected = path;
+    el('pathLabel').textContent = path;
+    var renderable = /\.(html?|svg|png|jpg|jpeg|gif|webp)$/i.test(path);
+    var isImage = /\.(png|jpg|jpeg|gif|webp)$/i.test(path);
+    var ws = wsName();
+    fetch('/api/file?ws=' + encodeURIComponent(ws) + '&path=' + encodeURIComponent(path))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.error) {
+          el('preview').textContent = d.error;
+          el('viewTabs').style.display = 'none';
+          showText();
+          return;
+        }
+        el('preview').textContent = d.content + (d.truncated ? '\n\n…（超过 256KB 已截断）' : '');
+        el('viewTabs').style.display = renderable ? 'flex' : 'none';
+        if (renderable && isImage) { showHtml(); } else { showText(); }
+      }).catch(function () {});
+  }
+
+  function showText() {
+    el('preview').style.display = 'block';
+    el('frame').style.display = 'none';
+    el('tabText').classList.add('on');
+    el('tabHtml').classList.remove('on');
+  }
+
+  function showHtml() {
+    if (!state.selected) { return; }
+    el('frame').src = '/api/raw?ws=' + encodeURIComponent(wsName()) + '&path=' + encodeURIComponent(state.selected);
+    el('frame').style.display = 'block';
+    el('preview').style.display = 'none';
+    el('tabHtml').classList.add('on');
+    el('tabText').classList.remove('on');
+  }
+
+  function loadJobs() {
+    fetch('/api/jobs').then(function (r) { return r.json(); }).then(function (d) {
+      var box = el('jobs');
+      box.innerHTML = '';
+      var list = d.jobs || [];
+      if (!list.length) {
+        box.innerHTML = '<div class="hint" style="padding:8px">还没有跑过任务</div>';
+        return;
+      }
+      list.forEach(function (j) {
+        var card = document.createElement('div');
+        card.className = 'job' + (j.id === state.id ? ' active' : '');
+        var head = document.createElement('div');
+        head.className = 'jt';
+        var pill = document.createElement('span');
+        pill.className = 'pill ' + (j.passed ? 'pass' : (j.status === 'running' ? 'running' : 'fail'));
+        pill.textContent = j.passed ? 'PASSED' : (j.status === 'running' ? '运行中' : '未通过');
+        var tm = document.createElement('span');
+        tm.textContent = (j.startedAt || '').slice(11, 19);
+        var ct = document.createElement('span');
+        ct.className = 'ju';
+        ct.textContent = j.attempts + '/' + j.maxAttempts + ' 轮';
+        head.appendChild(pill); head.appendChild(tm); head.appendChild(ct);
+        var tx = document.createElement('div');
+        tx.className = 'jx';
+        tx.textContent = j.task;
+        card.appendChild(head);
+        card.appendChild(tx);
+        card.onclick = function () { selectJob(j); };
+        box.appendChild(card);
+      });
+    }).catch(function () {});
+  }
+
+  function selectJob(j) {
+    state.id = j.id;
+    state.ws = j.workspace || '';
+    clearLog();
+    stopClock();
+    el('wsline').textContent = '工作区：' + (state.ws ? state.ws.split('\\').pop() : '—');
+    el('attemptline').textContent = '尝试：' + j.attempts + '/' + j.maxAttempts;
+    el('clock').textContent = '耗时：—';
+    var running = j.status === 'running';
+    setStatus(j.passed ? 'PASSED' : (running ? '运行中' : '未通过'), j.passed ? 'pass' : (running ? 'running' : 'fail'));
+    el('run').disabled = running;
+    el('stop').disabled = !running;
+    if (running) { startClock(); }
+    if (state.ws) { state.cwd = ''; loadFiles(''); }
+    subscribe(j.id);
+    loadJobs();
+  }
+
+  el('run').onclick = runTask;
+  el('stop').onclick = stopTask;
+  el('tabText').onclick = showText;
+  el('tabHtml').onclick = showHtml;
+  el('openDrawer').onclick = function () {
+    loadJobs();
+    el('drawer').classList.add('open');
+  };
+  el('drawerClose').onclick = function () { el('drawer').classList.remove('open'); };
+  el('refresh').onclick = function () { loadWorkspaces(); loadJobs(); if (state.ws) { loadFiles(state.cwd); } };
+  el('ws').onchange = function () {
+    var name = el('ws').value;
+    if (!name) { state.ws = ''; el('wsline').textContent = '工作区：—'; el('files').innerHTML = ''; return; }
+    state.ws = name;
+    el('wsline').textContent = '工作区：' + name;
+    loadFiles('');
+  };
+
+  loadConfig();
+  loadWorkspaces();
+  loadJobs();
+})();
+</script>
+</body>
+</html>

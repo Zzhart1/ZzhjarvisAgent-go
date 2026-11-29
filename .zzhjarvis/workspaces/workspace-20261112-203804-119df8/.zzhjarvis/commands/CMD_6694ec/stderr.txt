@@ -1,0 +1,3 @@
+Unknown option: -0
+usage: D:\Python311\python.exe [option] ... [-c cmd | -m mod | file | -] [arg] ...
+Try `python -h' for more information.

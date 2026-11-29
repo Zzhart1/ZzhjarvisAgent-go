@@ -1,0 +1,61 @@
+ui_probe.html runtime verification (Node vm + hand-rolled DOM stub)
+page: D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\ui_probe.html
+node: v22.23.2
+
+=== Scenario 1: normal run (canvas stub healthy) ===
+[PASS] click handler registered on #run-probe  ->  1 listener
+[PASS] no console.error / console.warn recorded  ->  0 console call(s), all non-error/warn
+[PASS] results container has one row per probe (expect 8)  ->  rows=8
+[PASS] every row has status PASS/FAIL/WARN  ->  statuses=[PASS, PASS, PASS, PASS, PASS, PASS, PASS, PASS]
+[PASS] summary matches /\d+ passed, \d+ failed, \d+ warnings/  ->  "8 passed, 0 failed, 0 warnings — 8 probes in 0.00 ms total."
+[PASS] summary counts agree with rendered badges  ->  expected prefix "8 passed, 0 failed, 0 warnings"
+[PASS] summary element is visible (hidden=false)  ->  hidden=false
+[PASS] progress label ends at 'Done'  ->  "Done"
+[PASS] progress bar reached 100%  ->  "100%"
+[PASS] aria-busy reset to false  ->  "false"
+[PASS] run button re-enabled after run  ->  disabled=false
+[PASS] localStorage probe cleaned up its test key  ->  keys=[]
+  rendered rows:
+    1. [PASS] User agent :: Mozilla/5.0 (Node vm DOM stub) HeadlessProbe/1.0 (0.37 ms)
+    2. [PASS] Screen resolution & DPR :: 1920 × 1080 px, DPR 2 (0.37 ms)
+    3. [PASS] Viewport size :: 1280 × 800 CSS px (0.37 ms)
+    4. [PASS] localStorage :: write, read and remove succeeded (0.37 ms)
+    5. [PASS] fetch API :: fetch + AbortController available (0.37 ms)
+    6. [PASS] Canvas 2D pixel read :: pixel read rgba(47,111,237,255) (0.37 ms)
+    7. [PASS] WebGL support :: WebGL 2.0 (stub) — StubVendor / StubRenderer (0.37 ms)
+    8. [PASS] Cookies enabled :: navigator.cookieEnabled = true (0.37 ms)
+  summary: 8 passed, 0 failed, 0 warnings — 8 probes in 0.00 ms total.
+
+=== Scenario 2: canvas getContext throws (probe must FAIL, run must complete) ===
+[PASS] run did not crash the page when a probe throws  ->  no exception escaped
+[PASS] run still completes with all 8 rows after a throwing probe  ->  rows=8
+[PASS] all rows still carry PASS/FAIL/WARN after a throwing probe  ->  statuses=[PASS, PASS, PASS, PASS, PASS, FAIL, FAIL, PASS]
+[PASS] throwing probe is rendered as FAIL (not a crash)  ->  status=FAIL value="threw: canvas stub: getContext exploded on purpose"
+[PASS] FAIL row carries the thrown error message  ->  "threw: canvas stub: getContext exploded on purpose"
+[PASS] WebGL probe (own try/catch) also degrades to FAIL  ->  status=FAIL
+[PASS] remaining 6 probes still produced values  ->  others=6
+[PASS] summary still matches the required pattern after a throwing probe  ->  "6 passed, 2 failed, 0 warnings — 8 probes in 0.00 ms total."
+[PASS] summary reports at least 2 failures  ->  "6 passed, 2 failed, 0 warnings — 8 probes in 0.00 ms total."
+[PASS] throwing probe produced no console.error / console.warn  ->  clean
+  rendered rows:
+    1. [PASS] User agent :: Mozilla/5.0 (Node vm DOM stub) HeadlessProbe/1.0
+    2. [PASS] Screen resolution & DPR :: 1920 × 1080 px, DPR 2
+    3. [PASS] Viewport size :: 1280 × 800 CSS px
+    4. [PASS] localStorage :: write, read and remove succeeded
+    5. [PASS] fetch API :: fetch + AbortController available
+    6. [FAIL] Canvas 2D pixel read :: threw: canvas stub: getContext exploded on purpose
+    7. [FAIL] WebGL support :: context creation threw: canvas stub: getContext exploded on purpose
+    8. [PASS] Cookies enabled :: navigator.cookieEnabled = true
+  summary: 6 passed, 2 failed, 0 warnings — 8 probes in 0.00 ms total.
+
+=== Scenario 3: Clear button restores empty state ===
+[PASS] Clear removes all result rows  ->  before=8 after=0
+[PASS] Clear restores the empty-state paragraph  ->  emptyPresent=true
+[PASS] Clear hides the summary  ->  hidden=true
+[PASS] Clear resets progress label to Idle  ->  "Idle"
+[PASS] Clear produced no console.error / console.warn  ->  clean
+
+=== Summary ===
+27 assertion(s) passed, 0 failed
+ALL ASSERTIONS PASSED
+EXIT=0

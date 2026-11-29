@@ -1,0 +1,22 @@
+TITLE: 阿米娅
+INTRO: 阿米娅是罗德岛的公开领袖，身为卡特斯族术师，她温柔善良却背负沉重使命，在切尔诺伯格事件后带领罗德岛前行，始终坚守拯救感染者的信念。
+INTRO len(all chars): 65  CJK: 60
+INTRO has 罗德岛: True
+li count: 4
+style blocks: 1 in head: True
+contains 'http': False
+contains '<link': False
+contains '<script': False
+contains 'src=': False
+contains 'url(': False
+contains '@import': False
+contains 'blue': False
+contains '#00f': False
+contains '#0000ff': False
+contains '#1e90ff': False
+contains '#4a90d9': False
+contains 'font-face': False
+hex colors: ['#111', '#3a3a3a', '#6b6b6b', '#8b1a1a', '#b4b4b4', '#d8d8d8', '#f6f6f6', '#fff']
+tags: ['body', 'dd', 'div', 'dl', 'dt', 'footer', 'h1', 'h2', 'head', 'header', 'html', 'li', 'main', 'meta', 'ol', 'p', 'section', 'span', 'style', 'title']
+lang: True charset: True viewport: True
+max-width 760: True

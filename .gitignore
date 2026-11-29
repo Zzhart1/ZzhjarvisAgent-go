@@ -1,0 +1,26 @@
+# 编译二进制
+bin/
+*.exe
+*.so
+*.dylib
+*.test
+*.out
+
+# 环境密钥！绝对不能上传
+.env
+.env.local
+config.yaml
+secret.json
+
+# IDE缓存
+.idea/
+.vscode/
+*.swp
+
+# go缓存
+go.work
+go.work.sum
+
+.env
+.env.*
+*.bak

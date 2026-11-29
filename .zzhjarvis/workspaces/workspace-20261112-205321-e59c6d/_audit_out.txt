@@ -1,0 +1,25 @@
+=== 3. required facts (CJK-safe) ===
+race EN Cautus               -> True
+race ZH 卡特斯                  -> True
+class EN Caster              -> True
+class ZH 术师                  -> True
+org EN Rhodes Island         -> True
+org ZH 罗德岛                   -> True
+CV ja EN Tomoyo Kurosawa     -> True
+CV ja JA 黒沢ともよ               -> False
+CV zh EN Tao Dian            -> False
+CV zh ZH 陶典                  -> True
+
+=== CV row as rendered ===
+'日语 — 黑泽朋友 (Tomoyo Kurosawa)；中文 — 陶典'
+
+=== footer links (decoded) ===
+   https://prts.wiki/w/阿米娅
+   https://arknights.fandom.com/wiki/Amiya
+   https://ak.hypergryph.com/
+   https://zh.moegirl.org.cn/阿米娅
+
+=== suspicious / typo scan ===
+'黑泽朋友' present -> True
+'Kurosawa' present -> True
+'黒沢' present -> False

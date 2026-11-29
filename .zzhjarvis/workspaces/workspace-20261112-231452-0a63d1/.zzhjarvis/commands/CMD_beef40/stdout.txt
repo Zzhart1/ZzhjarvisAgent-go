@@ -1,0 +1,7 @@
+
+FullName                                                                                                    Length
+--------                                                                                                    ------
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\scratch\extracted.js  13268
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\scratch\verify.py      2598
+
+

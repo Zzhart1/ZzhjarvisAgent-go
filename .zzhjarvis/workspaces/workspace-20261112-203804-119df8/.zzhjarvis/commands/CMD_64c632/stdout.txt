@@ -1,0 +1,5 @@
+ Volume in drive D is Data
+ Volume Serial Number is 0E8F-8DDE
+
+ Directory of D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-203804-119df8
+

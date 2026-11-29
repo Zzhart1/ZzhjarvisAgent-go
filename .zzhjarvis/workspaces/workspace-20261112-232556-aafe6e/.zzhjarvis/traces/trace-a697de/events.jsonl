@@ -1,0 +1,3 @@
+{"event":{"confidence":0.99,"reason":"Simple greeting, no task or code involved","route":"chat","type":"intent_decision"},"seq":1,"timestamp":"2026-11-12T23:25:57.6889969+08:00","type":"custom_event"}
+{"event":{"content":"Hello! How can I help you today?","type":"chat_response"},"seq":2,"timestamp":"2026-11-12T23:25:58.7033655+08:00","type":"custom_event"}
+{"event":{"latest_node":"end","mode":"light","status":"finished","type":"checkpoint_saved"},"seq":3,"timestamp":"2026-11-12T23:25:58.7165752+08:00","type":"custom_event"}

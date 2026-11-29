@@ -1,0 +1,15 @@
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\TODO.md
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_0691b3\stderr.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_0691b3\stdout.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_09af72\exit_code.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_09af72\stderr.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_09af72\stdout.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_9c5d4f\exit_code.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_9c5d4f\stderr.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_9c5d4f\stdout.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_cf5d9c\exit_code.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_cf5d9c\stderr.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_cf5d9c\stdout.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_fe4f05\exit_code.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_fe4f05\stderr.txt
+D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1\.zzhjarvis\commands\CMD_fe4f05\stdout.txt

@@ -1,0 +1,2 @@
+DT_LABELS: ['种族', '职业', '所属组织']
+COVERS: {'种族': True, '职业': True, '所属组织': True}

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>UI Probe — Browser Capability Check</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1c2430;
+    --ink-soft: #5b6675;
+    --line: #e2e7ee;
+    --accent: #2f6fed;
+    --accent-ink: #ffffff;
+    --pass-bg: #e6f6ec;
+    --pass-ink: #146c37;
+    --fail-bg: #fdeaea;
+    --fail-ink: #a11b1b;
+    --warn-bg: #fdf3e0;
+    --warn-ink: #8a5a06;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+                 Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    padding: 24px 16px 48px;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header.page-head {
+    margin-bottom: 20px;
+  }
+
+  header.page-head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+    letter-spacing: -0.01em;
+  }
+
+  header.page-head p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+
+  button:focus-visible {
+    outline: 3px solid rgba(47, 111, 237, .45);
+    outline-offset: 2px;
+  }
+
+  #run-probe {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  #run-probe:hover:not(:disabled) { background: #2559c4; }
+
+  #clear-probe {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  #clear-probe:hover:not(:disabled) { background: #f0f3f8; }
+
+  button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  .progress {
+    flex: 1 1 200px;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .progress-track {
+    position: relative;
+    flex: 1 1 auto;
+    height: 8px;
+    min-width: 80px;
+    background: #e9edf4;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .18s ease;
+  }
+
+  .progress-label {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #f7f9fc;
+    border: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .summary strong { color: var(--ink); }
+
+  .summary[hidden] { display: none; }
+
+  .results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .empty {
+    margin: 0;
+    padding: 22px 8px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(140px, 1.1fr) 84px minmax(0, 2fr) 84px;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fcfdff;
+  }
+
+  .row.is-running {
+    border-color: #b9cdf7;
+    background: #f5f8ff;
+  }
+
+  .row-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .badge {
+    display: inline-block;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .badge.pass { background: var(--pass-bg); color: var(--pass-ink); border-color: #bfe6cd; }
+  .badge.fail { background: var(--fail-bg); color: var(--fail-ink); border-color: #f6c9c9; }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #f2ddb4; }
+  .badge.run  { background: #eef3fe; color: #2f4f9e; border-color: #cfdcfa; }
+
+  .row-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .row-time {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .row-time .unit { opacity: .75; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 10px 32px; }
+    .card { padding: 14px; }
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "name  badge"
+        "value value"
+        "time  time";
+      gap: 6px 10px;
+    }
+    .row-name  { grid-area: name; }
+    .badge     { grid-area: badge; justify-self: end; }
+    .row-value { grid-area: value; }
+    .row-time  { grid-area: time; text-align: left; }
+    .progress  { flex-basis: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <h1>UI Probe</h1>
+    <p>Runs live browser and environment capability checks and reports the measured values.</p>
+  </header>
+
+  <main class="card">
+    <div class="toolbar">
+      <button type="button" id="run-probe">Run Probe</button>
+      <button type="button" id="clear-probe">Clear</button>
+      <div class="progress">
+        <div class="progress-track" role="progressbar" aria-labelledby="progress-label"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <span class="progress-label" id="progress-label">Idle</span>
+      </div>
+    </div>
+
+    <p class="summary" id="probe-summary" role="status" aria-live="polite" hidden></p>
+
+    <div class="results" id="probe-results" aria-live="polite" aria-busy="false">
+      <p class="empty" id="probe-empty">No probes have run yet. Press “Run Probe” to start.</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ *
+   * Probe definitions.
+   * Each probe is a function that returns { status, value } where status
+   * is "PASS" | "FAIL" | "WARN". Throwing is allowed: the runner catches
+   * the error and reports it as FAIL with the error message.
+   * ------------------------------------------------------------------ */
+
+  function truncate(text, max) {
+    var s = String(text);
+    return s.length > max ? s.slice(0, max - 1) + "\u2026" : s;
+  }
+
+  var probes = [
+    {
+      name: "User agent",
+      run: function () {
+        var ua = navigator.userAgent;
+        if (!ua) {
+          return { status: "FAIL", value: "navigator.userAgent is empty" };
+        }
+        return { status: "PASS", value: truncate(ua, 160) };
+      }
+    },
+    {
+      name: "Screen resolution & DPR",
+      run: function () {
+        var w = window.screen ? window.screen.width : 0;
+        var h = window.screen ? window.screen.height : 0;
+        var dpr = window.devicePixelRatio || 1;
+        if (!w || !h) {
+          return { status: "FAIL", value: "screen dimensions unavailable" };
+        }
+        var status = dpr >= 1 ? "PASS" : "WARN";
+        return {
+          status: status,
+          value: w + " \u00d7 " + h + " px, DPR " + (Math.round(dpr * 100) / 100)
+        };
+      }
+    },
+    {
+      name: "Viewport size",
+      run: function () {
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        if (!vw || !vh) {
+          return { status: "FAIL", value: "viewport size unavailable" };
+        }
+        var status = vw >= 320 ? "PASS" : "WARN";
+        return { status: status, value: vw + " \u00d7 " + vh + " CSS px" };
+      }
+    },
+    {
+      name: "localStorage",
+      run: function () {
+        var key = "__ui_probe_test__";
+        var token = "probe-" + Date.now();
+        try {
+          if (!("localStorage" in window) || window.localStorage === null) {
+            return { status: "FAIL", value: "localStorage is not exposed" };
+          }
+          window.localStorage.setItem(key, token);
+          var readBack = window.localStorage.getItem(key);
+          window.localStorage.removeItem(key);
+          var removed = window.localStorage.getItem(key) === null;
+          if (readBack !== token) {
+            return { status: "FAIL", value: "write/read mismatch" };
+          }
+          if (!removed) {
+            return { status: "WARN", value: "read/write OK, removeItem did not clear key" };
+          }
+          return { status: "PASS", value: "write, read and remove succeeded" };
+        } catch (err) {
+          return {
+            status: "FAIL",
+            value: "blocked: " + (err && err.message ? err.message : String(err))
+          };
+        }
+      }
+    },
+    {
+      name: "fetch API",
+      run: function () {
+        var hasFetch = typeof window.fetch === "function";
+        var hasAbort = typeof window.AbortController === "function";
+        if (!hasFetch) {
+          return { status: "FAIL", value: "window.fetch is not a function" };
+        }
+        if (!hasAbort) {
+          return { status: "WARN", value: "fetch present, AbortController missing" };
+        }
+        return { status: "PASS", value: "fetch + AbortController available" };
+      }
+    },
+    {
+      name: "Canvas 2D pixel read",
+      run: function () {
+        var canvas = document.createElement("canvas");
+        canvas.width = 2;
+        canvas.height = 2;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) {
+          return { status: "FAIL", value: "getContext('2d') returned null" };
+        }
+        ctx.fillStyle = "#2f6fed";
+        ctx.fillRect(0, 0, 2, 2);
+        var data = ctx.getImageData(0, 0, 1, 1).data;
+        var r = data[0], g = data[1], b = data[2], a = data[3];
+        var expected = "47,111,237,255";
+        var actual = r + "," + g + "," + b + "," + a;
+        if (actual !== expected) {
+          return { status: "WARN", value: "pixel read rgba(" + actual + ")" };
+        }
+        return { status: "PASS", value: "pixel read rgba(" + actual + ")" };
+      }
+    },
+    {
+      name: "WebGL support",
+      run: function () {
+        var canvas = document.createElement("canvas");
+        var gl = null;
+        try {
+          gl = canvas.getContext("webgl2") || canvas.getContext("webgl") ||
+               canvas.getContext("experimental-webgl");
+        } catch (err) {
+          return {
+            status: "FAIL",
+            value: "context creation threw: " + (err && err.message ? err.message : String(err))
+          };
+        }
+        if (!gl) {
+          return { status: "FAIL", value: "no WebGL context available" };
+        }
+        var version = gl.getParameter(gl.VERSION) || "unknown version";
+        var vendor = gl.getParameter(gl.VENDOR) || "unknown vendor";
+        var renderer = gl.getParameter(gl.RENDERER) || "unknown renderer";
+        var lose = gl.getExtension("WEBGL_lose_context");
+        if (lose && typeof lose.loseContext === "function") {
+          lose.loseContext();
+        }
+        return {
+          status: "PASS",
+          value: truncate(version + " \u2014 " + vendor + " / " + renderer, 140)
+        };
+      }
+    },
+    {
+      name: "Cookies enabled",
+      run: function () {
+        var enabled = navigator.cookieEnabled;
+        if (typeof enabled !== "boolean") {
+          return { status: "WARN", value: "navigator.cookieEnabled is not a boolean" };
+        }
+        return {
+          status: enabled ? "PASS" : "FAIL",
+          value: "navigator.cookieEnabled = " + enabled
+        };
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------------ *
+   * DOM references
+   * ------------------------------------------------------------------ */
+
+  var runBtn = document.getElementById("run-probe");
+  var clearBtn = document.getElementById("clear-probe");
+  var resultsEl = document.getElementById("probe-results");
+  var emptyEl = document.getElementById("probe-empty");
+  var summaryEl = document.getElementById("probe-summary");
+  var progressBar = document.getElementById("progress-bar");
+  var progressTrack = document.getElementById("progress-track");
+  var progressLabel = document.getElementById("progress-label");
+
+  var running = false;
+
+  /* ------------------------------------------------------------------ *
+   * Rendering helpers
+   * ------------------------------------------------------------------ */
+
+  function badgeClass(status) {
+    if (status === "PASS") { return "badge pass"; }
+    if (status === "FAIL") { return "badge fail"; }
+    if (status === "WARN") { return "badge warn"; }
+    return "badge run";
+  }
+
+  function makeRow(name) {
+    var row = document.createElement("div");
+    row.className = "row";
+
+    var nameEl = document.createElement("span");
+    nameEl.className = "row-name";
+    nameEl.textContent = name;
+
+    var badgeEl = document.createElement("span");
+    badgeEl.className = "badge run";
+    badgeEl.textContent = "RUN";
+
+    var valueEl = document.createElement("span");
+    valueEl.className = "row-value";
+    valueEl.textContent = "\u2026";
+
+    var timeEl = document.createElement("span");
+    timeEl.className = "row-time";
+    timeEl.textContent = "\u2014";
+
+    row.appendChild(nameEl);
+    row.appendChild(badgeEl);
+    row.appendChild(valueEl);
+    row.appendChild(timeEl);
+
+    return { row: row, badge: badgeEl, value: valueEl, time: timeEl };
+  }
+
+  function setProgress(done, total) {
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    progressBar.style.width = pct + "%";
+    progressTrack.setAttribute("aria-valuenow", String(pct));
+    progressLabel.textContent = done + " / " + total;
+  }
+
+  function resetProgress() {
+    progressBar.style.width = "0%";
+    progressTrack.setAttribute("aria-valuenow", "0");
+    progressLabel.textContent = "Idle";
+  }
+
+  function clearResults() {
+    while (resultsEl.firstChild) {
+      resultsEl.removeChild(resultsEl.firstChild);
+    }
+    summaryEl.hidden = true;
+    summaryEl.textContent = "";
+    resetProgress();
+  }
+
+  function showEmptyState() {
+    var p = document.createElement("p");
+    p.className = "empty";
+    p.id = "probe-empty";
+    p.textContent = "No probes have run yet. Press \u201cRun Probe\u201d to start.";
+    resultsEl.appendChild(p);
+  }
+
+  function formatMs(ms) {
+    if (ms < 10) { return ms.toFixed(2); }
+    if (ms < 100) { return ms.toFixed(1); }
+    return String(Math.round(ms));
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Runner
+   * ------------------------------------------------------------------ */
+
+  function executeProbe(probe) {
+    var started = (window.performance && typeof window.performance.now === "function")
+      ? window.performance.now()
+      : Date.now();
+    var outcome;
+    try {
+      var raw = probe.run();
+      if (!raw || typeof raw !== "object") {
+        outcome = { status: "FAIL", value: "probe returned no result object" };
+      } else {
+        var status = String(raw.status || "").toUpperCase();
+        if (status !== "PASS" && status !== "FAIL" && status !== "WARN") {
+          status = "WARN";
+        }
+        outcome = {
+          status: status,
+          value: raw.value === undefined || raw.value === null ? "(no value)" : String(raw.value)
+        };
+      }
+    } catch (err) {
+      var message = err && err.message ? err.message : String(err);
+      outcome = { status: "FAIL", value: "threw: " + message };
+    }
+    var ended = (window.performance && typeof window.performance.now === "function")
+      ? window.performance.now()
+      : Date.now();
+    outcome.elapsed = Math.max(0, ended - started);
+    return outcome;
+  }
+
+  function nextFrame() {
+    return new Promise(function (resolve) {
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(function () { resolve(); });
+      } else {
+        window.setTimeout(resolve, 16);
+      }
+    });
+  }
+
+  function runAll() {
+    if (running) { return; }
+    running = true;
+    runBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultsEl.setAttribute("aria-busy", "true");
+
+    clearResults();
+    summaryEl.hidden = true;
+
+    var total = probes.length;
+    var counts = { PASS: 0, FAIL: 0, WARN: 0 };
+    var index = 0;
+
+    setProgress(0, total);
+    progressLabel.textContent = "Starting\u2026";
+
+    function step() {
+      if (index >= total) {
+        finish();
+        return;
+      }
+
+      var probe = probes[index];
+      var ui = makeRow(probe.name);
+      ui.row.classList.add("is-running");
+      resultsEl.appendChild(ui.row);
+      progressLabel.textContent = "Running " + (index + 1) + " / " + total;
+
+      // Yield to the browser so the "RUN" row and progress are painted
+      // before the (synchronous) probe body executes.
+      nextFrame().then(function () {
+        var result = executeProbe(probe);
+
+        ui.badge.className = badgeClass(result.status);
+        ui.badge.textContent = result.status;
+        ui.value.textContent = result.value;
+        ui.time.textContent = formatMs(result.elapsed) + " ms";
+        ui.row.classList.remove("is-running");
+
+        counts[result.status] += 1;
+        index += 1;
+        setProgress(index, total);
+
+        // Small delay keeps the sequential progress visible and readable.
+        window.setTimeout(step, 90);
+      });
+    }
+
+    function finish() {
+      running = false;
+      runBtn.disabled = false;
+      clearBtn.disabled = false;
+      resultsEl.setAttribute("aria-busy", "false");
+      progressLabel.textContent = "Done";
+
+      summaryEl.textContent = "";
+      var strong = document.createElement("strong");
+      strong.textContent = counts.PASS + " passed, " + counts.FAIL + " failed, " +
+        counts.WARN + " warnings";
+      summaryEl.appendChild(strong);
+      summaryEl.appendChild(document.createTextNode(
+        " \u2014 " + total + " probes in " + formatMs(
+          Array.prototype.reduce.call(
+            resultsEl.querySelectorAll(".row-time"),
+            function (acc, el) {
+              var n = parseFloat(el.textContent);
+              return acc + (isNaN(n) ? 0 : n);
+            },
+            0
+          )
+        ) + " ms total."
+      ));
+      summaryEl.hidden = false;
+    }
+
+    step();
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Wiring
+   * ------------------------------------------------------------------ */
+
+  runBtn.addEventListener("click", runAll);
+
+  clearBtn.addEventListener("click", function () {
+    if (running) { return; }
+    clearResults();
+    showEmptyState();
+  });
+
+  // Keep the viewport probe honest if the window is resized after a run:
+  // nothing to do on load, but the progress bar starts at zero.
+  resetProgress();
+})();
+</script>
+</body>
+</html>

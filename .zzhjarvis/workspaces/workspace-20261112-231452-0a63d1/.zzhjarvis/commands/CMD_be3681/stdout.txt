@@ -1,0 +1,100 @@
+hildren.splice(i, 0, child);
+    child.parentNode = el;
+    el.firstChild = el.children[0] || null;
+    return child;
+  };
+
+  el.setAttribute = function (name, value) {
+    el.attributes[name] = String(value);
+    if (name === "id") el.id = String(value);
+    if (name === "class") el.className = String(value);
+  };
+  el.getAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(el.attributes, name)
+      ? el.attributes[name]
+      : null;
+  };
+  el.removeAttribute = function (name) {
+    delete el.attributes[name];
+  };
+  el.hasAttribute = function (name) {
+    return Object.prototype.hasOwnProperty.call(el.attributes, name);
+  };
+
+  el.addEventListener = function (type, fn) {
+    (el.listeners[type] = el.listeners[type] || []).push(fn);
+  };
+  el.removeEventListener = function (type, fn) {
+    const arr = el.listeners[type] || [];
+    const i = arr.indexOf(fn);
+    if (i !== -1) arr.splice(i, 1);
+  };
+  el.dispatchEvent = function (event) {
+    const evt = event || { type: "event", target: el, preventDefault() {}, stopPropagation() {} };
+    (el.listeners[evt.type] || []).slice().forEach((fn) => fn.call(el, evt));
+    return true;
+  };
+  el.click = function () {
+    return el.dispatchEvent({ type: "click", target: el, preventDefault() {}, stopPropagation() {} });
+  };
+
+  el.querySelector = function () { return null; };
+  el.querySelectorAll = function () { return []; };
+  el.focus = function () {};
+  el.blur = function () {};
+
+  // Canvas surface
+  el.getContext = function (kind) {
+    if (el._canvasMode === "throw") {
+      throw new Error("canvas stub: getContext exploded on purpose");
+    }
+    if (el._canvasMode === "null") return null;
+    if (kind === "2d") {
+      return {
+        fillStyle: "",
+        fillRect() {},
+        getImageData() {
+          // Matches the page's expected "#2f6fed" -> 47,111,237,255
+          return { data: [47, 111, 237, 255], width: 1, height: 1 };
+        }
+      };
+    }
+    if (kind === "webgl2" || kind === "webgl" || kind === "experimental-webgl") {
+      return {
+        VERSION: 0x1f02,
+        VENDOR: 0x1f00,
+        RENDERER: 0x1f01,
+        getParameter(p) {
+          if (p === 0x1f02) return "WebGL 2.0 (stub)";
+          if (p === 0x1f00) return "StubVendor";
+          if (p === 0x1f01) return "StubRenderer";
+          return null;
+        },
+        getExtension() { return null; }
+      };
+    }
+    return null;
+  };
+
+  return el;
+}
+
+function createTextNode(text) {
+  return {
+    nodeType: 3,
+    textContent: String(text),
+    parentNode: null,
+    children: [],
+    appendChild() { throw new Error("text node cannot have children"); }
+  };
+}
+
+/* ------------------------------------------------------------------ *
+ * localStorage stub (Map-backed, real semantics)
+ * ------------------------------------------------------------------ */
+
+function makeLocalStorage() {
+  const map = new Map();
+  return {
+    get length() { return map.size; },
+    key(i) { return Array.from(map.keys

@@ -1,0 +1,30 @@
+=== 1. single file / inline CSS ===
+<style> blocks: 1
+<link rel=stylesheet>: 0
+@import: 0
+external .css refs: []
+inline style= attrs: 0
+
+=== 2. black on white ===
+'html {\n    background: #ffffff;\n  }'
+'body {\n    background: #ffffff;\n    color: #000000;\n    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,\n                 "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",\n                 "Microsoft YaHei", sans-serif;\n    max-width: 800px;\n    margin: 0 auto;\n    padding: 32px 20px 48px;\n    line-height: 1.7;\n    font-size: 16px;\n  }'
+
+=== 3. required facts ===
+Cautus                           'Cautus'               -> True
+Cautus zh 卡特斯                    '卡特斯'                  -> True
+Caster                           'Caster'               -> True
+Caster zh 术师                     '术师'                   -> True
+Rhodes Island                    'Rhodes Island'        -> True
+Rhodes Island zh 罗德岛             '罗德岛'                  -> True
+CV ja name Tomoyo Kurosawa       'Tomoyo Kurosawa'      -> True
+CV ja zh 黒沢ともよ                   '黒沢ともよ'                -> False
+CV zh name Tao Dian              'Tao Dian'             -> False
+CV zh zh 陶典                      '陶典'                   -> True
+
+=== 4. footer external links ===
+count: 4
+   https://prts.wiki/w/阿米娅
+   https://arknights.fandom.com/wiki/Amiya
+   https://ak.hypergryph.com/
+   https://zh.moegirl.org.cn/阿米娅
+all https: True

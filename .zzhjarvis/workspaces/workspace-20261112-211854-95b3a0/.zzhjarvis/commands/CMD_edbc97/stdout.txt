@@ -1,0 +1,8 @@
+BOM: False
+TITLE=[阿米娅]
+INTRO=[阿米娅是罗德岛的公开领袖，身为卡特斯族术师，她温柔善良却背负沉重使命，在切尔诺伯格事件后带领罗德岛前行，始终坚守拯救感染者的信念。]
+INTRO chars=65 CJK=60 has_luode=True
+li=4
+dt=3 dd=3
+h2=3 section=3
+h1=[阿米娅]

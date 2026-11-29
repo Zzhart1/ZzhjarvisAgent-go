@@ -1,0 +1,12 @@
+
+
+    目录: D:\ZzhjarvisAgent-go\.zzhjarvis\workspaces\workspace-20261112-231452-0a63d1
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/11/12     23:15                .zzhjarvis                                                           
+-a----        2026/11/12     23:15           1267 TODO.md                                                              
+-a----        2026/11/12     23:15          19662 ui_probe.html                                                        
+
+

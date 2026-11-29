@@ -1,0 +1,53 @@
+=== 2. TITLE ===
+line 6: '<title>阿米娅</title>'
+
+=== 2. BODY TEXT CONTAINS 罗德岛 ===
+count in body text: 7 -> PASS
+
+=== 2. INTRO PARAGRAPH ===
+raw: 阿米娅是罗德岛的公开领袖，身为卡特斯族术师，她温柔善良却背负沉重使命，在切尔诺伯格事件后带领罗德岛前行，始终坚守拯救感染者的信念。
+len (chars): 65
+len (no whitespace): 65
+
+=== 2. TIMELINE <li> COUNT ===
+li count: 4
+  - 其一切尔诺伯格事件爆发，阿米娅与罗德岛在废墟中救出博士。
+  - 其二接任罗德岛公开领袖，承担组织与感染者的未来。
+  - 其三追击整合运动，追查切尔诺伯格惨剧背后的真相。
+  - 其四前往维多利亚等地，逐步揭开自身身世与萨卡兹王位继承的谜团。
+
+=== 2. 关键设定 ENTRIES ===
+entry count: 3
+  种族 = 卡特斯 （Cautus）
+  职业 = 术师 （Caster），罗德岛公开领袖
+  所属组织 = 罗德岛 （Rhodes Island）
+labels: ['种族', '职业', '所属组织'] -> PASS
+
+=== 3. FORBIDDEN CONTENT ===
+http          PASS
+<link         PASS
+<script       PASS
+src=          PASS
+url(          PASS
+@import       PASS
+@font-face    PASS
+word blue     PASS
+hex #00f     PASS
+hex #0000ff  PASS
+hex #1e90ff  PASS
+hex #4a90d9  PASS
+hex #2196f3  PASS
+hex #0af     PASS
+
+all hex values (in order): ['#111', '#3a3a3a', '#6b6b6b', '#fff', '#d8d8d8', '#b4b4b4', '#f6f6f6', '#8b1a1a']
+unique hex: ['#111', '#3a3a3a', '#6b6b6b', '#8b1a1a', '#b4b4b4', '#d8d8d8', '#f6f6f6', '#fff']
+
+=== 4. STRUCTURE ===
+<style> count: 1 | </style> count: 1
+style inside head: PASS
+style outside head: PASS
+meta charset="utf-8": PASS
+lang="zh-CN": PASS
+doctype: PASS
+tags balanced: False
+bytes: 6599 | utf-8 decode ok

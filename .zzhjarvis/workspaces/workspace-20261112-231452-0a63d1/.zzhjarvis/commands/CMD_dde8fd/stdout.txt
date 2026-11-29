@@ -1,0 +1,4 @@
+probes found (8): ['User agent', 'Screen resolution & DPR', 'Viewport size', 'localStorage', 'fetch API', 'Canvas 2D pixel read', 'WebGL support', 'Cookies enabled']
+file size: 19662 bytes
+ALL STATIC CHECKS PASSED
+verify-exit=0

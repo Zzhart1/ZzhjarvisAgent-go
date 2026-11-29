@@ -1,0 +1,9 @@
+title_count=1
+p_count=1
+script=0
+link=0
+img=0
+doctype=True
+lang=True
+meta=True
+p_exact=True

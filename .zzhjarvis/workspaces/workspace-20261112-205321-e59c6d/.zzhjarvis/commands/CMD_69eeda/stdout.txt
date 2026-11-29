@@ -1,0 +1,45 @@
+PASS  meta charset utf-8
+PASS  viewport meta
+PASS  title contains Amiya
+PASS  no external stylesheet link
+PASS  no script tags
+PASS  no img tags
+PASS  exactly one style block
+PASS  style block in head
+PASS  white background
+PASS  black text
+PASS  max-width 800px
+PASS  footer element
+PASS  sources heading
+PASS  web_search note
+PASS  基本设定 heading
+PASS  >=4 external anchors
+PASS  all anchors target=_blank
+PASS  all anchors rel=noopener
+PASS  anchor https://prts.wiki/w/阿米娅
+PASS  anchor https://arknights.fandom.com/wiki/Amiya
+PASS  anchor https://ak.hypergryph.com/
+PASS  anchor https://zh.moegirl.org.cn/阿米娅
+PASS  field 卡特斯
+PASS  field Cautus
+PASS  field 术师
+PASS  field Caster
+PASS  field 近卫
+PASS  field Guard
+PASS  field 罗德岛
+PASS  field Rhodes Island
+PASS  field 黑泽朋友
+PASS  field Tomoyo Kurosawa
+PASS  field 陶典
+PASS  4 dt entries
+PASS  4 dd entries
+PASS  2-3 intro paragraphs
+PASS  tags balanced
+---
+anchors found: 4
+   https://prts.wiki/w/阿米娅
+   https://arknights.fandom.com/wiki/Amiya
+   https://ak.hypergryph.com/
+   https://zh.moegirl.org.cn/阿米娅
+---
+RESULT: ALL PASS

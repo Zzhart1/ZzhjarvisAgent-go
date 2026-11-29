@@ -1,0 +1,10 @@
+915 .\TODO.md
+202 .\_ls.py
+0 .\_v.py
+4432 .\amiya.html
+3153 .\check_amiya.py
+325 .\check_bytes.py
+975 .\footer_dump.txt
+4672 .\make_amiya.py
+3995 .\verify_amiya.py
+110 .\verify_out.txt
